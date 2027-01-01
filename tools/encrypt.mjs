@@ -30,9 +30,6 @@ for (const id of only ? [only] : ['2027', '2030']) {
   if (pw.length < 12) throw new Error('Too short. Use a passphrase of several random words.')
   if (pw !== (await ask('Repeat it: '))) throw new Error('Passwords do not match.')
   used.push(pw)
-  // The webhook must open with the greeting password
-  if (id === 'hook') await decryptLetter(JSON.parse(await readFile('public/letters/intro.json', 'utf8')), pw, 'intro')
-    .catch(() => { throw new Error('That is not the greeting password.') })
   const file = await encryptLetter(body, pw, id)
   if ((await decryptLetter(file, pw, id)) !== body) throw new Error('Self-check failed.')
   await writeFile(`public/letters/${id}.json`, JSON.stringify(file))
